@@ -93,7 +93,7 @@ public class OneDriveStreamedZipUploader {
                         throw e;
                     }
                     try {
-                        System.out.println("Failed to request, retrying to upload in 10 seconds...");
+                        ConsoleSender.toConsole("Failed to request, retrying to upload in 10 seconds...");
                         Thread.sleep(10000);
                     } catch (InterruptedException interrupted) {
                         Thread.currentThread().interrupt();
@@ -334,7 +334,7 @@ public class OneDriveStreamedZipUploader {
             if (streamClosed)
                 return;
             streamClosed = true;
-            System.out.println("Closing upload stream.");
+            ConsoleSender.toConsole("Closing upload stream.");
             if (uploadSessionClosed) {
                 if (writePos > 0) // 虽然关闭了上传会话，但内存还有数据没有上传
                     throw new IOException("Unexpected: Upload session closed but there's still more data to be uploaded.");

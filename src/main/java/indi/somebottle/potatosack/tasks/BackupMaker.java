@@ -72,7 +72,7 @@ public class BackupMaker {
         // 初始化本地备份记录文件
         // 先检查 backup.json
         File backupRecordFile = getBackupRecordFile();
-        System.out.println("Reading backup record file: " + backupRecordFile.getAbsolutePath());
+        ConsoleSender.toConsole("Reading backup record file: " + backupRecordFile.getAbsolutePath());
         if (getBackupRecord() == null) {
             // 这里拉取失败时 getBackupRecord 会自动建立新的 backup 记录文件，创建失败才会返回 null
             throw new IOException("Failed to create local backup record file.");
@@ -109,7 +109,7 @@ public class BackupMaker {
         for (String backupConfPath : backupConfPaths) {
             // 每个待备份路径都有一个目录下文件的哈希记录文件 _备份路径标识.bin，存放上一次备份时该路径下所有文件的哈希值
             File dirFileRecordsFile = getDirFileRecordsFile(backupConfPath);
-            System.out.println("Reading hash record file: " + dirFileRecordsFile.getAbsolutePath());
+            ConsoleSender.toConsole("Reading hash record file: " + dirFileRecordsFile.getAbsolutePath());
             if (getDirFileRecords(backupConfPath) == null) {
                 // 这里拉取失败时 getDirFileRecords 会自动建立新的记录文件，创建失败才会返回 null
                 throw new IOException("Failed to create local record file for backup path: " + backupConfPath);

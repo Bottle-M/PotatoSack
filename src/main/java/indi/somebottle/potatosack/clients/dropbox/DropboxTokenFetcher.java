@@ -133,7 +133,7 @@ public class DropboxTokenFetcher {
                 long expiresIn = respObj.expiresIn > 60 ? respObj.expiresIn - 60 : respObj.expiresIn;
                 nextRefreshTime = Utils.timestamp() + expiresIn;
                 backoffCalculator.reset();
-                System.out.println("Dropbox token refreshed");
+                ConsoleSender.toConsole("Dropbox token refreshed");
                 return true;
             }
             String errMsg = "Dropbox token req failed, code:" + response.code() + ", msg:" + response.message();

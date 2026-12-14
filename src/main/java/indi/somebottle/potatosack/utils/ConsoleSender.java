@@ -81,8 +81,8 @@ public final class ConsoleSender {
      * @apiNote 请勿在插件disable后调用此方法。如果主线程阻塞，该方法发送的消息可能会延迟输出到控制台
      */
     public static void toConsole(String text) {
-        // 通过CommandSender对象的方法发送信息到控制台
-        System.out.println(text);
+        // 通过插件日志输出到控制台
+        log(Level.INFO, text);
     }
 
     /**

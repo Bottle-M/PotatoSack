@@ -204,8 +204,8 @@ public class Utils {
     public static void testRelativePathToServer() throws IOException {
         // 拿 server.properties 测试相对服务端根目录路径
         File serverProperties = new File(System.getProperty("user.dir"), "server.properties");
-        System.out.println("Absolute path of server.properties: " + serverProperties.getAbsolutePath());
-        System.out.println("server.properties path relative to server root: " + pathRelativeToServer(serverProperties));
+        ConsoleSender.toConsole("Absolute path of server.properties: " + serverProperties.getAbsolutePath());
+        ConsoleSender.toConsole("server.properties path relative to server root: " + pathRelativeToServer(serverProperties));
     }
 
     /**
@@ -387,7 +387,7 @@ public class Utils {
             // 重置 CRC
             crc32.reset();
             if (!quiet)
-                System.out.println("[Verbose] Add file: " + entry.filePath + " -> " + entry.entryPath);
+                ConsoleSender.toConsole("[Verbose] Add file: " + entry.filePath + " -> " + entry.entryPath);
             File file = new File(entry.filePath);
             // 如果待压缩文件不存在，不应该继续 20260923
             // 因为扫描时已把此文件写入待备份的新记录，不能静默跳过
@@ -574,9 +574,9 @@ public class Utils {
         try {
             cdl.await();
         } catch (InterruptedException e) {
-            System.out.println("Waiting for world auto save stop interrupted:" + e);
+            ConsoleSender.toConsole("Waiting for world auto save stop interrupted:" + e);
         }
-        System.out.println("Auto-save enabled, affected " + numAffectedWorlds.get() + " worlds.");
+        ConsoleSender.toConsole("Auto-save enabled, affected " + numAffectedWorlds.get() + " worlds.");
     }
 
     /**
@@ -629,9 +629,9 @@ public class Utils {
         try {
             cdl.await();
         } catch (InterruptedException e) {
-            System.out.println("Waiting for world auto save stop interrupted:" + e);
+            ConsoleSender.toConsole("Waiting for world auto save stop interrupted:" + e);
         }
-        System.out.println("Auto-save disabled, affected " + numAffectedWorlds.get() + " worlds.");
+        ConsoleSender.toConsole("Auto-save disabled, affected " + numAffectedWorlds.get() + " worlds.");
         return worldSaveStates;
     }
 
