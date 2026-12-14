@@ -172,6 +172,9 @@ stop-full-backup-when-no-player: false
 # Note: Actually this will temporarily write each chunk of zip file to a buffer in memory, however, this typically only requires **constant** additional space, it's not costly. (About 15.625 MiB per chunk for OneDrive/Dropbox and 32 MiB for S3.)
 use-streaming-compression-upload: false
 
+# Whether to print debug logs to the console. (default: false)
+enable-debug-logs: false
+
 # The directory paths that you would like to make backups, can be absolute or relative (relative to server root) paths, example:
 # paths:
 #   - world
