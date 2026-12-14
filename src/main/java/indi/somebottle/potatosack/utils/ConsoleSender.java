@@ -41,13 +41,28 @@ public final class ConsoleSender {
     }
 
     /**
-     * 记录插件调试信息（方便追溯），仅在配置中 verbose-logging 设置为 true 时输出
+     * 记录插件调试信息（方便追溯），仅在配置项 enable-debug-logs 为 true 时输出
      *
      * @param msg 调试信息字符串
-     * @apiNote 本方法会将调试信息记入服务端日志；插件实例不可用时使用服务器日志，最后兜底到标准错误流
+     * @apiNote 若展示调试信息，将会以 INFO 级别输出
      */
     public static void logDebug(String msg) {
-        log(Level.FINE, "Debug: " + msg);
+        if (isDebugEnabled())
+            log(Level.INFO, "Debug: " + msg);
+    }
+
+    /**
+     * 判断是否启用了调试日志（对应配置项 enable-debug-logs）
+     *
+     * @return 配置为 true 时返回 true, 插件尚未初始化或配置缺失时返回 false
+     */
+    private static boolean isDebugEnabled() {
+        PotatoSack plugin = PotatoSack.getPluginInstance();
+        if (plugin == null || plugin.getPluginConfig() == null)
+            return false;
+        // 配置缺失时 getConfig 返回空字符串，parseBoolean 得到 false
+        return Boolean.parseBoolean(String.valueOf(
+                plugin.getPluginConfig().getConfig(Config.KEYS.ENABLE_DEBUG_LOGS)));
     }
 
     private static void log(Level level, String msg) {
