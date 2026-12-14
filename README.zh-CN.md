@@ -169,6 +169,9 @@ stop-full-backup-when-no-player: false
 #     OneDrive/Dropbox 每块约 15.625 MiB，S3 每块为 32 MiB。
 use-streaming-compression-upload: false
 
+# 是否在控制台输出调试级别的日志（默认: false）
+enable-debug-logs: false
+
 # 你想要备份的目录路径（绝对路径或相对服务端根目录的相对路径），示例如下:
 # paths:
 #   - world
