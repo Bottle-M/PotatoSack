@@ -155,6 +155,15 @@ public final class PotatoSack extends JavaPlugin {
         return pluginInstance;
     }
 
+    /**
+     * 获取插件配置对象
+     *
+     * @return 配置对象，可能为 null（尚未初始化时）
+     */
+    public Config getPluginConfig() {
+        return config;
+    }
+
     @Override
     public void onDisable() {
         if (fileClient != null)
