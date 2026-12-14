@@ -142,7 +142,7 @@ public class DropboxClient extends Client {
         if (!ensureFolderExists(dataFolderPath)) {
             throw new IOException("Failed to create data folder in Dropbox: " + dataFolderPath);
         }
-        System.out.println("Dropbox data folder is ready: " + dataFolderPath);
+        ConsoleSender.toConsole("Dropbox data folder is ready: " + dataFolderPath);
     }
 
     @Override
@@ -505,7 +505,7 @@ public class DropboxClient extends Client {
 
     private void waitBeforeChunkRetry() {
         try {
-            System.out.println("Failed to request Dropbox, retrying to upload in 10 seconds...");
+            ConsoleSender.toConsole("Failed to request Dropbox, retrying to upload in 10 seconds...");
             Thread.sleep(10000);
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();

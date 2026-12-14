@@ -38,7 +38,7 @@ public final class PotatoSack extends JavaPlugin {
         // 配置服务端根目录
         worldContainerDir = this.getServer().getWorldContainer();
         Logger.getLogger(OkHttpClient.class.getName()).setLevel(Level.FINE);
-        System.out.println("Server root dir URI: " + worldContainerDir.toURI());
+        ConsoleSender.toConsole("Server root dir URI: " + worldContainerDir.toURI());
         // 测试 pathRelativeToServer 是否正常运作
         try {
             Utils.testRelativePathToServer();
@@ -48,7 +48,7 @@ public final class PotatoSack extends JavaPlugin {
             getServer().getPluginManager().disablePlugin(this);
             return;
         }
-        System.out.println("Potato Sack Initializing...");
+        ConsoleSender.toConsole("Potato Sack Initializing...");
         boolean initialized = true;
         // 初始化配置
         config = new Config();

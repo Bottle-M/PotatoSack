@@ -32,7 +32,7 @@ public class HttpRetryInterceptor implements Interceptor {
                 // 因为网络问题(比如Connect timeout)而导致的请求失败，重试
                 exception = e;
                 if (i != MAX_RETRY_COUNT) {
-                    System.out.println("Retrying to request due to network issues...(" + (i + 1) + "/" + MAX_RETRY_COUNT + ")");
+                    ConsoleSender.toConsole("Retrying to request due to network issues...(" + (i + 1) + "/" + MAX_RETRY_COUNT + ")");
                     try {
                         // 等待 5 秒后重试
                         Thread.sleep(5000);

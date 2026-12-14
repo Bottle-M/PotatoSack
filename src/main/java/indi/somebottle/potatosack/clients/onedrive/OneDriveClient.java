@@ -93,13 +93,13 @@ public class OneDriveClient extends Client {
         }
         // 输出 Onedrive AppFolder
         // 20240614 这一步还有个作用，就是让 OneDrive 自动创建应用目录
-        System.out.println("Onedrive Root Folder URL: " + getRootFolderUrl());
+        ConsoleSender.toConsole("Onedrive Root Folder URL: " + getRootFolderUrl());
         // 初始化备份云存储目录
         String dataFolderPath = buildFullPath(Constants.APP_DATA_FOLDER);
         if (!ensureFolderExists(dataFolderPath)) {
             throw new IOException("Failed to create data folder in OneDrive: " + dataFolderPath);
         }
-        System.out.println("Data folder is ready: " + dataFolderPath);
+        ConsoleSender.toConsole("Data folder is ready: " + dataFolderPath);
     }
 
     /**

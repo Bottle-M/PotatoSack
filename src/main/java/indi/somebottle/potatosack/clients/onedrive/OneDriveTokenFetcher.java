@@ -66,13 +66,13 @@ public class OneDriveTokenFetcher {
                     backoffCalculator.reset();
                     // 更新下次更新时间（提前60秒）
                     nextRefreshTime = Utils.timestamp() + Integer.parseInt(respObj.expiresIn) - 60;
-                    System.out.println("Onedrive token refreshed");
+                    ConsoleSender.toConsole("Onedrive token refreshed");
                     // 更新配置文件中的refreshToken
                     if (config != null)
                         config.setConfig(Config.KEYS.CLIENT.ONEDRIVE.REFRESH_TOKEN, respObj.refreshToken);
                     return true;
                 } else {
-                    System.out.println("OneDrive Token Req Failed: Response body is null");
+                    ConsoleSender.toConsole("OneDrive Token Req Failed: Response body is null");
                 }
             } else {
                 String errMsg = "Token Req Failed, code:" + response.code() + ", msg:" + response.message();
